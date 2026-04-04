@@ -72,12 +72,12 @@ compile_commands.json
 CTestTestfile.cmake
 _deps/
 
-# Documentation (as requested)
+# Documentation 
 docs/
 *.md
 !README.md
 
-# Data and benchmark results (should not be committed)
+# Data and benchmark results 
 data/
 benchmark_results/
 comparison_results/
