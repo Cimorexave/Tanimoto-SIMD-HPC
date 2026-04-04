@@ -10,7 +10,6 @@ from .core import TanimotoCalculator, one_to_many, similarity_matrix
 import numpy as np
 
 __version__ = "1.0.0"
-__author__ = "TU Wien, E165-03 Unit"
 __all__ = [
     # Direct C++ bindings
     "tanimoto_1024",
@@ -48,25 +47,7 @@ FINGERPRINT_2048_BITS = _native.FINGERPRINT_2048_BITS
 FINGERPRINT_2048_BYTES = _native.FINGERPRINT_2048_BYTES
 
 def __getattr__(name):
-    """Forward attribute access to the C++ module."""
-    if name in __all__:
-        return getattr(_native, name)
-    raise AttributeError(f"module 'tanimoto_simd' has no attribute '{name}'")
-
-def __dir__():
-    """Return list of available attributes."""
-    return __all__
-
-# Performance information at import time
-def _print_performance_info():
-    """Print performance information when module is imported."""
-    import sys
-    if not sys.flags.quiet:
-        print(f"Tanimoto-SIMD-HPC v{__version__}")
-        print(f"SIMD level: {get_simd_level()}")
-        print(f"Available threads: {get_max_threads()}")
-        print("For optimal performance, ensure fingerprint arrays are 64-byte aligned.")
-        print()
-
-# Print performance info on import
-_print_performance_info()
+    """Lazy import for backward compatibility."""
+    if name == "__version__":
+        return __version__
+    raise AttributeError(f"module '{__name__}' has no attribute '{name}'")

@@ -19,7 +19,6 @@ Tanimoto-SIMD-HPC/
 ├── CMakeLists.txt              # Root CMake configuration
 ├── pyproject.toml              # Poetry and build configuration
 ├── README.md                   # This file
-├── docs/                       # Documentation
 ├── include/tanimoto/           # C++ headers
 ├── src/
 │   ├── cpp/                    # C++ source code
@@ -36,14 +35,14 @@ Tanimoto-SIMD-HPC/
 
 ## Installation
 
-### Using Poetry (Recommended)
+### Using Poetry
 
 ```bash
 # Install Poetry if not already installed
 curl -sSL https://install.python-poetry.org | python3 -
 
 # Clone the repository
-git clone https://github.com/tuwien-e165-03/tanimoto-simd.git
+git clone <repository-url>
 cd tanimoto-simd
 
 # Install dependencies and build the project
@@ -118,17 +117,6 @@ The library achieves significant speedups compared to naive implementations:
 - **Linear scaling** with thread count up to available cores
 - **Zero memory overhead** for large fingerprint databases
 
-## Documentation
-
-Detailed documentation is available in the `docs/` directory:
-
-- [System Architecture](docs/system_architecture.md)
-- [SIMD Strategy](docs/simd_strategy.md)
-- [Memory Layout](docs/memory_layout.md)
-- [OpenMP Parallelization](docs/openmp_strategy.md)
-- [Python Bindings](docs/python_bindings.md)
-- [Testing & Benchmarking](docs/testing_benchmarking.md)
-
 ## Development
 
 ### Running Tests
@@ -141,35 +129,6 @@ cd build && ctest --output-on-failure
 pytest src/python/tests/
 ```
 
-### Building Documentation
-
-```bash
-# Install documentation dependencies
-poetry install --with docs
-
-# Build documentation
-cd docs && make html
-```
-
 ## License
 
-MIT License - see [LICENSE](LICENSE) file for details.
-
-## Citation
-
-If you use this software in your research, please cite:
-
-```
-@software{tanimoto_simd_2024,
-  title = {Tanimoto-SIMD-HPC: High-performance Tanimoto similarity calculator},
-  author = {TU Wien, E165-03 Unit},
-  year = {2024},
-  url = {https://github.com/tuwien-e165-03/tanimoto-simd}
-}
-```
-
-## Contact
-
-- Project Repository: https://github.com/tuwien-e165-03/tanimoto-simd
-- Issue Tracker: https://github.com/tuwien-e165-03/tanimoto-simd/issues
-- Documentation: https://tanimoto-simd.readthedocs.io/
+MIT License

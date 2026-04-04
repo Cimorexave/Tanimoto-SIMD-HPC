@@ -2,13 +2,10 @@
 name = "tanimoto-simd"
 version = "0.1.0"
 description = "High-performance Tanimoto similarity calculator using SIMD and OpenMP"
-authors = ["TU Wien, E165-03 Unit <e165-03@tuwien.ac.at>"]
+authors = ["Anonymous <anonymous@example.com>"]
 license = "MIT"
 readme = "README.md"
-homepage = "https://github.com/tuwien-e165-03/tanimoto-simd"
-repository = "https://github.com/tuwien-e165-03/tanimoto-simd"
 keywords = ["cheminformatics", "similarity", "simd", "avx512", "openmp", "fingerprint", "tanimoto"]
-urls = { "Bug Tracker" = "https://github.com/tuwien-e165-03/tanimoto-simd/issues", "Documentation" = "https://tanimoto-simd.readthedocs.io/", "Changelog" = "https://github.com/tuwien-e165-03/tanimoto-simd/releases" }
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Science/Research",
@@ -34,12 +31,9 @@ pytest-cov = "^4.0.0"
 black = "^23.0.0"
 flake8 = "^6.0.0"
 mypy = "^1.0.0"
-sphinx = "^7.0.0"
-sphinx-rtd-theme = "^1.0.0"
 
 [tool.poetry.extras]
 dev = ["pytest", "pytest-cov", "black", "flake8", "mypy"]
-docs = ["sphinx", "sphinx-rtd-theme"]
 build = ["pybind11"]
 
 [build-system]
@@ -67,10 +61,7 @@ include = [
     "src/python/**/*.py",
     "src/python/tests/**/*.py",
     "benchmarks/**/*.cpp",
-    "docs/**/*.md",
 ]
-
-[tool.scikit-build.wheel]
 
 [tool.black]
 line-length = 88
